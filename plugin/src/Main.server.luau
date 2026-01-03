@@ -11,9 +11,10 @@ local URI = "http://localhost:44755"
 local RECEIVE_ENDPOINT = "/request"
 local SEND_ENDPOINT = "/response"
 
-if RunService:IsRunning() then
-	return
-end
+-- Allow plugin to run in both Edit and Play modes
+-- if RunService:IsRunning() then
+-- 	return
+-- end
 
 local old_warn = warn
 local function log(...)

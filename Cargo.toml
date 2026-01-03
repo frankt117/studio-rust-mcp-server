@@ -18,6 +18,19 @@ reqwest = { version = "0.12", features = ["json"] }
 color-eyre = "0.6"
 clap = { version = "4.5.37", features = ["derive"] }
 roblox_install = "1.0.0"
+# xcap = "0.3"  # Disabled - broken on Windows, using native Windows API instead
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_System_Threading",
+] }
+base64 = "0.22"
+image = "0.25"
+chrono = "0.4"
 
 [target.'cfg(target_os = "macos")'.dependencies]
 native-dialog = "0.8.8"

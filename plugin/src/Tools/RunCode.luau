@@ -69,7 +69,7 @@ local function runCodeWithOutput(command: string): string
 			local serializedArg = serializeTable(arg)
 			strTable[i] = if typeof(serializedArg) == "table"
 				then HttpService:JSONEncode(serializedArg)
-				else serializedArg
+				else tostring(serializedArg)
 		end
 		return strTable
 	end
